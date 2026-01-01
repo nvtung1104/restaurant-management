@@ -1,0 +1,566 @@
+MÔ TẢ HỆ THỐNG WEBSITE QUẢN LÝ NHÀ HÀNG (KHÔNG CÓ QUÉT QR)
+1️⃣ Trang chủ – index.php (Website cho khách hàng)
+Đây là giao diện chính khi khách truy cập website.
+Trang chủ bao gồm:
+•	✔ Xem thực đơn món ăn (menu đầy đủ có hình ảnh, mô tả, giá)
+•	✔ Xem giới thiệu về nhà hàng
+•	✔ Xem giờ mở cửa, địa chỉ, hotline
+•	✔ Nút Đặt bàn Online (chuyển sang customer/reserve_table.php)
+•	✔ Nút Đăng nhập
+•	✔ Nút Đăng ký (chỉ dành cho quản lý)
+________________________________________
+2️⃣ Đăng ký tài khoản
+🔐 Chỉ Quản lý (Admin) mới được phép đăng ký
+•	Khi bấm đăng ký → mở form đăng ký quản lý.
+•	Quản lý phải nhập Key Đăng ký đặc biệt (Registration Key) để xác minh.
+•	Không vai trò nào khác được tự đăng ký.
+Nhân viên / lễ tân / thu ngân / bếp
+👉 Không thể đăng ký → quản lý phải tạo từ panel quản lý.
+________________________________________
+3️⃣ Đăng nhập đa tài khoản
+Hệ thống có 5 loại tài khoản:
+Vai trò	Quyền
+👑 Quản lý	Toàn quyền
+🧑‍🔧 Nhân viên	Gọi món – phục vụ
+🎀 Lễ tân	Xác nhận đặt bàn online
+💰 Thu ngân	Thu tiền – in hóa đơn
+👨‍🍳 Bếp	Nhận order – chế biến món
+Khi đăng nhập → chuyển tới trang dashboard riêng.
+________________________________________
+4️⃣ Chức năng chi tiết cho từng vai trò
+________________________________________
+👑 1. QUẢN LÝ (Admin)
+Quản lý là người có quyền cao nhất.
+Quản lý có thể:
+✔ Thêm / sửa / xóa món ăn
+✔ Thêm hình món ăn (upload ảnh vào thư mục /assets/images/menu)
+✔ Tạo / xóa / sửa tài khoản khác:
+•	Nhân viên
+•	Lễ tân
+•	Thu ngân
+•	Bếp
+✔ Xem doanh thu theo ngày – tháng – năm
+✔ Xem số lượng món đã bán
+✔ Xem thống kê đặt bàn
+✔ Quản lý các bàn ăn (thêm – sửa – đổi trạng thái)
+✔ Cài đặt thông tin nhà hàng (logo, mô tả, thời gian hoạt động…)
+________________________________________
+🧑‍🔧 2. NHÂN VIÊN PHỤC VỤ (Staff)
+Nhân viên có nhiệm vụ phục vụ tại quán.
+Quyền của nhân viên:
+✔ Chọn bàn đang phục vụ
+✔ Tạo order món (gọi món cho khách)
+✔ Gửi order xuống bếp (Firebase Realtime)
+✔ Theo dõi trạng thái món:
+•	Đang làm
+•	Đã hoàn thành
+✔ Nhận thông báo món xong từ bếp
+✔ Chuyển trạng thái bàn (đang ăn / chờ thanh toán)
+Nhân viên không được phép:
+✘ Sửa menu
+✘ Tạo tài khoản
+✘ Xem doanh thu
+________________________________________
+🎀 3. LỄ TÂN (Receptionist)
+Lễ tân xử lý:
+✔ Xem danh sách đặt bàn online
+✔ Phê duyệt / từ chối đặt bàn
+✔ Sắp xếp bàn khi khách đến
+✔ Chọn bàn phù hợp cho khách
+✔ Cập nhật trạng thái bàn (trống / đã đặt / đang dùng)
+________________________________________
+💰 4. THU NGÂN (Cashier)
+Thu ngân có quyền:
+✔ Xem hóa đơn tạm tính từ nhân viên phục vụ
+✔ Xác nhận thanh toán (tiền mặt / chuyển khoản)
+✔ In hóa đơn (print_invoice.php)
+✔ Cập nhật doanh thu vào thống kê
+✔ Đóng bàn sau khi thanh toán hoàn tất
+________________________________________
+👨‍🍳 5. BẾP (Kitchen)
+Quyền của bếp:
+✔ Nhận danh sách món từ nhân viên (lên realtime bằng Firebase)
+✔ Đánh dấu trạng thái món:
+•	Đang nấu
+•	Đã hoàn thành
+✔ Gửi thông báo món xong về cho nhân viên và thu ngân
+✔ Xem danh sách món theo thời gian thực (Realtime Kitchen UI)
+________________________________________
+5️⃣ KHÁCH HÀNG
+Khách chỉ cần:
+✔ Vào index.php
+✔ Xem menu
+✔ Đặt bàn online bằng form:
+Thông tin khách nhập:
+•	Tên khách
+•	Số điện thoại
+•	Email
+•	Số lượng người
+•	Giờ đến dự kiến
+•	Ghi chú
+Khách không gọi món online
+👉 Chỉ đặt bàn trước
+👉 Khi tới quán → nhân viên phục vụ sẽ gọi món cho họ.
+________________________________________
+🧾 TÓM TẮT MÔ HÌNH VẬN HÀNH
+🔹 Khách đặt bàn online
+→ Lễ tân duyệt → Chọn bàn → Khách đến → Nhân viên phục vụ
+🔹 Nhân viên gọi món
+→ Gửi xuống bếp → Bếp làm → Trả món → Khách ăn
+🔹 Thu ngân tính tiền
+→ In hóa đơn → Đưa cho khách → Cập nhật doanh thu
+🔹 Quản lý
+→ Theo dõi toàn bộ hoạt động + doanh thu
+
+
+CẤU TRÚC THƯ MỤC WEBSITE QUẢN LÝ NHÀ HÀNG (FULL MVC + ROLE SYSTEM)
+restaurant-management/
+│
+├── index.php                   # Trang chủ: xem thực đơn, giới thiệu, nút đặt bàn online
+├── order_table.php             # Trang đặt bàn online cho khách
+├── login.php                   # Đăng nhập
+├── register_manager.php         # Đăng ký tài khoản quản lý (có khóa đăng ký)
+│
+├── assets/
+│   ├── css/                    # File CSS
+│   ├── js/                     # Các script JS
+│   ├── images/                 # Hình ảnh món ăn, nhà hàng
+│   └── uploads/                # Ảnh món do quản lý upload
+│
+├── config/
+│   ├── database.php            # Kết nối MySQL
+│   ├── auth.php                # Xử lý session đăng nhập, kiểm tra quyền
+│   └── constants.php           # Biến chung
+│   ├── header.PHP              # dùng chung cho các trang
+│   ├── footer.php              # dùng chung cho các trang 
+│
+├── controllers/
+│   ├── AuthController.php      # Đăng nhập / đăng xuất
+│   ├── ManagerController.php   # Điều khiển logic cho quản lý
+│   ├── StaffController.php     # Điều khiển logic nhân viên phục vụ
+│   ├── ReceptionController.php # Điều khiển logic lễ tân
+│   ├── CashierController.php   # Điều khiển logic thu ngân
+│   └── KitchenController.php   # Điều khiển logic bếp
+│
+├── models/
+│   ├── User.php                # Model người dùng
+│   ├── Table.php               # Model bàn ăn
+│   ├── Food.php                # Model món ăn
+│   ├── Category.php            # Model danh mục món
+│   ├── Reservation.php         # Model đặt bàn online
+│   ├── Order.php               # Model order
+│   ├── Payment.php             # Thanh toán
+│   └── Report.php              # Doanh thu
+│
+├── views/
+│   ├── components/             # Các file giao diện nhỏ: header, footer, menu,...
+│   │   ├── header.php
+│   │   ├── footer.php
+│   │   └── sidebar.php
+│   │
+│   ├── public/                 # Giao diện cho khách
+│   │   ├── homepage.php
+│   │   ├── menu.php
+│   │   └── order_table.php
+│   │
+│   ├── manager/                # Dashboard của quản lý
+│   │   ├── dashboard.php
+│   │   ├── food_list.php
+│   │   ├── add_food.php
+│   │   ├── user_list.php
+│   │   ├── add_user.php
+│   │   └── revenue.php
+│   │
+│   ├── staff/                  # Nhân viên phục vụ
+│   │   ├── dashboard.php
+│   │   ├── table_list.php
+│   │   └── order_food.php
+│   │
+│   ├── reception/              # Lễ tân
+│   │   ├── dashboard.php
+│   │   ├── reservation_list.php
+│   │   └── confirm_table.php
+│   │
+│   ├── cashier/                # Thu ngân
+│   │   ├── dashboard.php
+│   │   ├── checkout.php
+│   │   └── invoice.php
+│   │
+│   └── kitchen/                # Bếp
+│       ├── dashboard.php
+│       └── pending_orders.php
+│
+└── api/
+    ├── food_api.php            # API lấy món ăn
+    ├── order_api.php           # API gửi order
+    ├── reservation_api.php     # API đặt bàn
+    └── payment_api.php         # API thanh toán
+
+. Sơ đồ tổng quan CSDL
+Các nhóm bảng chính:
+A. Bảng người dùng & phân quyền
+•	users
+•	roles (tuỳ chọn)
+B. Bảng liên quan đến món ăn
+•	categories
+•	foods
+C. Bảng bàn & đặt bàn
+•	tables
+•	reservations
+D. Bảng order & order_item
+•	orders
+•	order_items
+E. Thanh toán & hóa đơn
+•	payments
+F. Doanh thu
+•	reports
+________________________________________
+🗄 2. Cấu trúc CSDL MySQL đầy đủ
+🔥 Tạo DATABASE
+CREATE DATABASE restaurant_management
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE restaurant_management;
+________________________________________
+🧩 Bảng roles (tuỳ chọn nhưng nên có)
+Dễ quản lý phân quyền theo hệ thống MVC.
+CREATE TABLE roles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    role_name VARCHAR(50) NOT NULL UNIQUE
+);
+Dữ liệu mẫu
+INSERT INTO roles (role_name) VALUES
+('manager'),       -- Quản lý
+('staff'),         -- Nhân viên phục vụ
+('reception'),     -- Lễ tân
+('cashier'),       -- Thu ngân
+('kitchen');       -- Bếp
+________________________________________
+👤 Bảng users
+Tài khoản của toàn bộ hệ thống.
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    fullname VARCHAR(255) NOT NULL,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    phone VARCHAR(20),
+
+    role_id INT NOT NULL, -- khóa ngoại roles
+
+    register_key VARCHAR(255), -- khóa dành cho manager khi đăng ký
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (role_id) REFERENCES roles(id)
+);
+________________________________________
+🍽 Bảng categories (danh mục món ăn)
+CREATE TABLE categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT
+);
+________________________________________
+🥗 Bảng foods (món ăn)
+Có hỗ trợ hình ảnh upload (lưu đường dẫn trong DB).
+CREATE TABLE foods (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    category_id INT NOT NULL,
+
+    name VARCHAR(255) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    description TEXT,
+    image VARCHAR(255),        -- /assets/uploads/tenfile.jpg
+
+    available TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (category_id) REFERENCES categories(id)
+);
+________________________________________
+🍽 Bảng tables (bàn ăn)
+CREATE TABLE tables (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    table_number INT NOT NULL UNIQUE,
+    status ENUM('available','reserved','using') DEFAULT 'available'
+);
+________________________________________
+📅 Bảng reservations (đặt bàn online)
+Khách đặt trên trang chủ.
+CREATE TABLE reservations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    customer_name VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    email VARCHAR(255),
+
+    reservation_time DATETIME NOT NULL,
+    people INT DEFAULT 1,
+
+    status ENUM('pending','confirmed','completed','canceled')
+            DEFAULT 'pending',
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+________________________________________
+🧾 Bảng orders (đơn hàng)
+Nhân viên phục vụ tạo khi khách gọi món.
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    table_id INT NOT NULL,
+    staff_id INT NOT NULL,                 -- Nhân viên phục vụ
+
+    status ENUM('pending','preparing','done','paid')
+            DEFAULT 'pending',
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (table_id) REFERENCES tables(id),
+    FOREIGN KEY (staff_id) REFERENCES users(id)
+);
+________________________________________
+🍛 Bảng order_items (món ăn trong order)
+CREATE TABLE order_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    food_id INT NOT NULL,
+
+    quantity INT NOT NULL DEFAULT 1,
+    note TEXT,
+    status ENUM('pending','cooking','done') DEFAULT 'pending',
+
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (food_id) REFERENCES foods(id)
+);
+________________________________________
+💵 Bảng payments (thanh toán)
+Thu ngân xử lý thanh toán.
+CREATE TABLE payments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+
+    cashier_id INT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL,
+    payment_method ENUM('cash','card','transfer') DEFAULT 'cash',
+    payment_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (order_id) REFERENCES orders(id),
+    FOREIGN KEY (cashier_id) REFERENCES users(id)
+);
+________________________________________
+📊 Bảng reports (doanh thu)
+Quản lý xem thống kê.
+CREATE TABLE reports (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    date DATE NOT NULL,
+    total_revenue DECIMAL(12,2) NOT NULL DEFAULT 0,
+    total_orders INT DEFAULT 0
+);
+________________________________________
+📦 3. Dữ liệu mẫu cho hệ thống
+Danh mục món
+INSERT INTO categories (name) VALUES
+('Món khai vị'),
+('Món chính'),
+('Món tráng miệng'),
+('Đồ uống');
+Bàn ăn
+INSERT INTO tables (table_number) VALUES
+(1),(2),(3),(4),(5),(6),(7),(8),(9),(10);
+________________________________________
+🎉 4. Hoàn tất – CSDL đầy đủ & khớp 100% với cấu trúc thư mục
+CSDL này bao gồm:
+✔ Người dùng + phân quyền
+✔ Món ăn + upload ảnh
+✔ Danh mục món
+✔ Đặt bàn online
+✔ Bàn ăn
+✔ Đơn hàng + món trong đơn
+✔ Thanh toán
+✔ Báo cáo doanh thu
+
+1. SƠ ĐỒ ERD – Cơ sở dữ liệu nhà hàng
+erDiagram
+
+    users {
+        int id PK
+        varchar fullname
+        varchar username
+        varchar password
+        varchar email
+        varchar phone
+        int role_id FK
+        varchar register_key
+        datetime created_at
+    }
+
+    roles {
+        int id PK
+        varchar role_name
+    }
+
+    categories {
+        int id PK
+        varchar name
+        text description
+    }
+
+    foods {
+        int id PK
+        int category_id FK
+        varchar name
+        decimal price
+        text description
+        varchar image
+        tinyint available
+        datetime created_at
+    }
+
+    tables {
+        int id PK
+        int table_number
+        enum status
+    }
+
+    reservations {
+        int id PK
+        varchar customer_name
+        varchar phone
+        varchar email
+        datetime reservation_time
+        int people
+        enum status
+        datetime created_at
+    }
+
+    orders {
+        int id PK
+        int table_id FK
+        int staff_id FK
+        enum status
+        datetime created_at
+    }
+
+    order_items {
+        int id PK
+        int order_id FK
+        int food_id FK
+        int quantity
+        text note
+        enum status
+    }
+
+    payments {
+        int id PK
+        int order_id FK
+        int cashier_id FK
+        decimal total_amount
+        enum payment_method
+        datetime payment_time
+    }
+
+    reports {
+        int id PK
+        date date
+        decimal total_revenue
+        int total_orders
+    }
+
+    roles ||--|{ users : "assigned"
+    categories ||--|{ foods : "contains"
+    foods ||--|{ order_items : "included in"
+    tables ||--|{ orders : "serves"
+    users ||--|{ orders : "staff handles"
+    orders ||--|{ order_items : "has"
+    orders ||--|{ payments : "paid by"
+    users ||--|{ payments : "cashier handles"
+________________________________________
+🎭 2. Sơ đồ Use-case tổng thể (Hệ thống quản lý nhà hàng)
+flowchart TD
+
+    A[Quản lý] -->|Thêm món| M[Quản lý món ăn]
+    A -->|Xem doanh thu| R[Xem báo cáo]
+    A -->|Thêm nhân viên| U[Quản lý tài khoản]
+
+    B[Nhân viên phục vụ] -->|Chọn bàn| T[Quản lý bàn ăn]
+    B -->|Tạo order| O[Tạo đơn hàng]
+
+    C[Lễ tân] -->|Xác nhận đặt bàn| RS[Quản lý đặt bàn]
+    C -->|Chọn bàn khi khách đến| T
+
+    D[Thu ngân] -->|Xác nhận hóa đơn| P[Thanh toán]
+    D -->|In hóa đơn| P
+
+    E[Bếp] -->|Nhận món cần nấu| K[Nhận order]
+    E -->|Cập nhật món hoàn thành| K
+
+    F[Khách hàng] -->|Xem menu| FM[Xem thực đơn]
+    F -->|Đặt bàn online| FB[Đặt bàn]
+________________________________________
+🧠 3. DFD Level 0 – Luồng dữ liệu tổng quát
+flowchart LR
+
+    Customer((Khách hàng))
+    Manager((Quản lý))
+    Staff((Nhân viên))
+    Reception((Lễ tân))
+    Cashier((Thu ngân))
+    Kitchen((Bếp))
+
+    System[Hệ thống Quản lý Nhà hàng]
+
+    Customer -->|Đặt bàn online| System
+    Customer -->|Xem menu| System
+
+    Reception -->|Xác nhận bàn| System
+
+    Staff -->|Tạo order| System
+    Kitchen -->|Nhận món để nấu| System
+    Kitchen -->|Cập nhật hoàn thành| System
+
+    Cashier -->|Thanh toán| System
+
+    Manager -->|Quản lý món, người dùng, doanh thu| System
+________________________________________
+🧩 4. DFD Level 1 – Chi tiết từng quy trình chính
+4.1 Quy trình đặt bàn online
+flowchart LR
+    Customer -->|Gửi thông tin đặt bàn| P1[Xử lý đặt bàn]
+    P1 --> DB[(reservations)]
+    Reception -->|Xem / xác nhận| P1
+________________________________________
+4.2 Quy trình order món
+flowchart LR
+    Staff -->|Tạo order| O1[Tạo đơn hàng]
+    O1 --> DB1[(orders)]
+    O1 --> O2[Tạo chi tiết món]
+    O2 --> DB2[(order_items)]
+    Kitchen -->|Nhận món| O2
+________________________________________
+4.3 Quy trình bếp nấu
+flowchart LR
+    DB2[(order_items)] --> K1[Bếp xem món pending]
+    Kitchen -->|Cập nhật done| K1
+    K1 --> DB2
+________________________________________
+4.4 Quy trình thanh toán
+flowchart LR
+    Cashier -->|Xem đơn cần thanh toán| P1[Thanh toán đơn]
+    P1 --> DBP[(payments)]
+    P1 --> R1[Cập nhật doanh thu]
+    R1 --> DBR[(reports)]
+________________________________________
+🏗 5. Sơ đồ kiến trúc tổng thể hệ thống
+graph TD
+
+    Browser[Frontend: HTML/CSS/JS] 
+        --> API[PHP API Layer (controllers)]
+    API --> Model[Models (PHP OOP)]
+    Model --> DB[(MySQL Database)]
+
+    API --> Views[Views (PHP Template)]
+    Browser --> Views
+
